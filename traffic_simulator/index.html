@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traffic Signal Simulator</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚦 Traffic Signal Simulator</h1>
+            <p class="subtitle">Real-time traffic intersection management system</p>
+        </header>
+
+        <main>
+            <!-- Control Panel -->
+            <section class="control-panel">
+                <div class="panel-header">
+                    <h2>Control Panel</h2>
+                </div>
+                <div class="controls">
+                    <div class="control-group">
+                        <label>Simulation Speed:</label>
+                        <input type="range" id="speedControl" min="0.5" max="3" step="0.5" value="1">
+                        <span id="speedValue">1x</span>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label>Mode:</label>
+                        <select id="modeSelect">
+                            <option value="automatic">Automatic</option>
+                            <option value="manual">Manual Control</option>
+                            <option value="adaptive">Adaptive (AI-based)</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <label>Green Light Duration (seconds):</label>
+                        <input type="number" id="greenDuration" min="5" max="60" value="20">
+                    </div>
+
+                    <div class="control-group">
+                        <label>Yellow Light Duration (seconds):</label>
+                        <input type="number" id="yellowDuration" min="2" max="10" value="3">
+                    </div>
+
+                    <div class="button-group">
+                        <button id="startBtn" class="btn btn-start">Start Simulation</button>
+                        <button id="stopBtn" class="btn btn-stop" disabled>Stop Simulation</button>
+                        <button id="resetBtn" class="btn btn-reset">Reset</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Intersection Display -->
+            <section class="intersection-section">
+                <h2>Intersection View</h2>
+                <div class="intersection-grid">
+                    <!-- North Direction -->
+                    <div class="direction north">
+                        <div class="vehicle-counter">
+                            <span>Vehicles: </span>
+                            <span id="northVehicles">0</span>
+                        </div>
+                        <div class="signal-container">
+                            <div class="traffic-light">
+                                <div class="light red" id="northRed"></div>
+                                <div class="light yellow" id="northYellow"></div>
+                                <div class="light green" id="northGreen"></div>
+                            </div>
+                        </div>
+                        <div class="lane">
+                            <div class="vehicle"></div>
+                            <div class="vehicle"></div>
+                            <div class="vehicle"></div>
+                        </div>
+                    </div>
+
+                    <!-- West Direction -->
+                    <div class="direction west">
+                        <div class="vehicle-counter">
+                            <span>Vehicles: </span>
+                            <span id="westVehicles">0</span>
+                        </div>
+                        <div class="signal-container">
+                            <div class="traffic-light">
+                                <div class="light red" id="westRed"></div>
+                                <div class="light yellow" id="westYellow"></div>
+                                <div class="light green" id="westGreen"></div>
+                            </div>
+                        </div>
+                        <div class="lane lane-horizontal">
+                            <div class="vehicle"></div>
+                            <div class="vehicle"></div>
+                        </div>
+                    </div>
+
+                    <!-- Center Intersection -->
+                    <div class="center">
+                        <div class="intersection-box">
+                            <span id="timerDisplay">20s</span>
+                        </div>
+                    </div>
+
+                    <!-- East Direction -->
+                    <div class="direction east">
+                        <div class="vehicle-counter">
+                            <span>Vehicles: </span>
+                            <span id="eastVehicles">0</span>
+                        </div>
+                        <div class="signal-container">
+                            <div class="traffic-light">
+                                <div class="light red" id="eastRed"></div>
+                                <div class="light yellow" id="eastYellow"></div>
+                                <div class="light green" id="eastGreen"></div>
+                            </div>
+                        </div>
+                        <div class="lane lane-horizontal">
+                            <div class="vehicle"></div>
+                            <div class="vehicle"></div>
+                        </div>
+                    </div>
+
+                    <!-- South Direction -->
+                    <div class="direction south">
+                        <div class="vehicle-counter">
+                            <span>Vehicles: </span>
+                            <span id="southVehicles">0</span>
+                        </div>
+                        <div class="signal-container">
+                            <div class="traffic-light">
+                                <div class="light red" id="southRed"></div>
+                                <div class="light yellow" id="southYellow"></div>
+                                <div class="light green" id="southGreen"></div>
+                            </div>
+                        </div>
+                        <div class="lane">
+                            <div class="vehicle"></div>
+                            <div class="vehicle"></div>
+                            <div class="vehicle"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Statistics Panel -->
+            <section class="statistics-panel">
+                <h2>Statistics</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Vehicles Passed</h3>
+                        <p id="totalPassed">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Current Queue Length</h3>
+                        <p id="queueLength">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Average Wait Time</h3>
+                        <p id="avgWaitTime">0s</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Simulation Time</h3>
+                        <p id="simTime">0:00</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Manual Control Panel -->
+            <section class="manual-control-panel" style="display: none;" id="manualControlPanel">
+                <h2>Manual Signal Control</h2>
+                <div class="manual-controls">
+                    <button class="btn btn-light" id="northGreenBtn">North Green</button>
+                    <button class="btn btn-light" id="southGreenBtn">South Green</button>
+                    <button class="btn btn-light" id="eastGreenBtn">East Green</button>
+                    <button class="btn btn-light" id="westGreenBtn">West Green</button>
+                </div>
+            </section>
+
+            <!-- Information Panel -->
+            <section class="info-panel">
+                <h2>ℹ️ Information</h2>
+                <div class="info-content">
+                    <h3>Current Light: <span id="currentLight">North - Green</span></h3>
+                    <h3>Mode: <span id="currentMode">Automatic</span></h3>
+                    <p id="cycleInfo"></p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 Traffic Signal Simulator | Advanced Intersection Management System</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
